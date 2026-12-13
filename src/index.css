@@ -1,0 +1,194 @@
+:root {
+  --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Color Palette - Premium Indigo/Cyan Theme */
+  --primary: 230 80% 60%;
+  --primary-dark: 230 80% 50%;
+  --secondary: 190 90% 50%;
+  --accent: 280 80% 60%;
+  
+  --bg-dark: 230 25% 6%;
+  --card-dark: 230 25% 10%;
+  --card-border-dark: 230 25% 15%;
+  
+  --bg-light: 230 30% 98%;
+  --card-light: 0 0% 100%;
+  --card-border-light: 230 20% 90%;
+  
+  --text-primary-dark: 0 0% 100%;
+  --text-secondary-dark: 230 10% 70%;
+  --text-primary-light: 230 30% 10%;
+  --text-secondary-light: 230 15% 40%;
+
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: hsl(var(--bg-dark));
+  color: hsl(var(--text-primary-dark));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: var(--transition-smooth);
+}
+
+body.light {
+  background-color: hsl(var(--bg-light));
+  color: hsl(var(--text-primary-light));
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 24px;
+  transition: var(--transition-smooth);
+}
+
+.light .glass-card {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: hsla(var(--primary), 0.5);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: scale(1.02);
+  box-shadow: 0 0 20px hsla(var(--primary), 0.4);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsla(var(--primary), 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(var(--primary), 0.5);
+}
+
+/* Layout Classes */
+.app-container {
+  display: flex;
+  min-h: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  max-h: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 280px;
+  height: 100vh;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  border-right: 1px solid hsla(var(--text-primary-dark), 0.1);
+  position: sticky;
+  top: 0;
+}
+
+.light .sidebar {
+  border-right: 1px solid hsla(var(--text-primary-light), 0.1);
+}
+
+/* Form Styling */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: hsla(var(--text-primary-dark), 0.05);
+  border: 1px solid hsla(var(--text-primary-dark), 0.1);
+  border-radius: 10px;
+  color: inherit;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.light .form-input {
+  background: hsla(var(--text-primary-light), 0.05);
+  border: 1px solid hsla(var(--text-primary-light), 0.1);
+}
+
+.form-input:focus {
+  border-color: hsl(var(--primary));
+  background: hsla(var(--text-primary-dark), 0.08);
+}

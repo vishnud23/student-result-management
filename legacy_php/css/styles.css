@@ -1,0 +1,428 @@
+:root {
+    /* Modern Premium Color Palette */
+    --primary-color: #4f46e5;      /* Indigo */
+    --secondary-color: #8b5cf6;    /* Violet */
+    --accent-color: #0ea5e9;       /* Sky Blue */
+    --success-color: #10b981;      /* Emerald */
+    --info-color: #06b6d4;         /* Cyan */
+    --warning-color: #f59e0b;      /* Amber */
+    --danger-color: #ef4444;       /* Red */
+
+    /* Light Theme */
+    --bg-color-light: #f8fafc;
+    --text-color-light: #1e293b;
+    --card-bg-light: #ffffff;
+    --sidebar-bg-light: #ffffff;
+    --border-color-light: #e2e8f0;
+    --muted-light: #64748b;
+
+    /* Dark Theme */
+    --bg-color-dark: #0f172a;
+    --text-color-dark: #f1f5f9;
+    --card-bg-dark: #1e293b;
+    --sidebar-bg-dark: #1e293b;
+    --border-color-dark: #334155;
+    --muted-dark: #94a3b8;
+}
+
+body {
+    background-color: var(--bg-color-light);
+    color: var(--text-color-light);
+    font-family: 'Outfit', sans-serif; /* Applied new premium font */
+    transition: background-color 0.4s ease, color 0.4s ease;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+body.dark-mode {
+    background-color: var(--bg-color-dark);
+    color: var(--text-color-dark);
+}
+
+/* ===============================
+   Card Restyling & Hover Effects
+================================== */
+.card {
+    background-color: var(--card-bg-light);
+    border: 1px solid var(--border-color-light);
+    border-radius: 12px; /* Smoother edges */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+    overflow: hidden; /* For smooth hover pseudo-elements */
+}
+
+.card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-3px); /* Dynamic lift effect */
+}
+
+body.dark-mode .card {
+    background-color: var(--card-bg-dark);
+    border-color: var(--border-color-dark);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+    background-color: transparent !important;
+    border-bottom: 1px solid var(--border-color-light);
+}
+
+body.dark-mode .card-header {
+    border-bottom-color: var(--border-color-dark);
+}
+
+/* ===============================
+   Typography & Visibility Fixes Config
+================================== */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+/* Important: Fix text visibility in dark mode */
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, 
+body.dark-mode h4, body.dark-mode h5, body.dark-mode h6,
+body.dark-mode .h1, body.dark-mode .h2, body.dark-mode .h3,
+body.dark-mode .h4, body.dark-mode .h5, body.dark-mode .h6 {
+    color: var(--text-color-dark) !important;
+}
+
+body.dark-mode .text-muted, body.dark-mode .text-secondary {
+    color: var(--muted-dark) !important;
+}
+
+body.dark-mode .text-black, body.dark-mode .text-dark {
+    color: var(--text-color-dark) !important;
+}
+
+/* ===============================
+   Table Optimization UI
+================================== */
+.table {
+    color: var(--text-color-light);
+    vertical-align: middle;
+}
+.table thead th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Dark Mode Table Fixes */
+body.dark-mode .table {
+    color: var(--text-color-dark);
+}
+body.dark-mode .table-light, 
+body.dark-mode .table-light th, 
+body.dark-mode .table-light td {
+    background-color: var(--card-bg-dark) !important;
+    color: var(--text-color-dark) !important;
+    border-color: var(--border-color-dark) !important;
+}
+
+body.dark-mode .table-bordered > :not(caption) > * > * {
+    border-color: var(--border-color-dark) !important;
+}
+
+body.dark-mode .table-hover > tbody > tr:hover > * {
+    color: var(--text-color-dark);
+    background-color: rgba(255,255,255,0.05); /* subtle highlight */
+}
+
+/* Forms Fixes */
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    border-color: var(--primary-color);
+}
+body.dark-mode .form-control, body.dark-mode .form-select {
+    background-color: #0f172a !important;
+    color: var(--text-color-dark) !important;
+    border-color: #334155 !important;
+}
+body.dark-mode .form-control:focus, body.dark-mode .form-select:focus {
+    border-color: var(--primary-color) !important;
+}
+body.dark-mode .input-group-text {
+    background-color: var(--card-bg-dark) !important;
+    color: var(--text-color-dark) !important;
+    border-color: var(--border-color-dark) !important;
+}
+body.dark-mode select option {
+    background-color: #0f172a;
+    color: #fff;
+}
+
+
+/* ===============================
+   Premium Glassmorphism Login
+================================== */
+.login-body {
+    /* Beautiful vibrant animated gradient */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.login-body.dark-mode {
+    background: linear-gradient(-45deg, #1f1c2c, #0f172a, #2f2b3b, #191621);
+    background-size: 400% 400%;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 16px !important;
+    color: white !important;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2) !important;
+}
+/* Ensure form controls in glass card remain visible */
+.glass-card .form-control::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+
+/* ===============================
+   Sidebar & Layout Redesign
+================================== */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+#sidebar {
+    min-width: 260px;
+    max-width: 260px;
+    background: var(--sidebar-bg-light);
+    color: var(--text-color-light);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-right: 1px solid var(--border-color-light);
+    min-height: 100vh;
+    z-index: 10;
+}
+
+body.dark-mode #sidebar {
+    background: var(--sidebar-bg-dark);
+    color: var(--text-color-dark);
+    border-right-color: var(--border-color-dark);
+}
+
+#sidebar.active {
+    margin-left: -260px;
+}
+
+#sidebar .sidebar-header {
+    padding: 25px 20px;
+    background: transparent;
+    border-bottom: 1px solid var(--border-color-light);
+}
+body.dark-mode #sidebar .sidebar-header {
+    border-bottom-color: var(--border-color-dark);
+}
+
+#sidebar ul.components {
+    padding: 20px 0;
+}
+
+#sidebar ul li {
+    padding: 2px 15px; /* Margin wrapper for pill effect */
+}
+
+#sidebar ul li a {
+    padding: 12px 20px;
+    font-size: 1.05em;
+    font-weight: 500;
+    display: block;
+    color: var(--text-color-light);
+    text-decoration: none;
+    border-radius: 10px; /* Pill style */
+    transition: all 0.3s ease;
+}
+body.dark-mode #sidebar ul li a {
+    color: var(--text-color-dark);
+}
+
+#sidebar ul li a i {
+    margin-right: 12px;
+    width: 25px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+#sidebar ul li a:hover {
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary-color);
+    transform: translateX(5px); /* Slide effect */
+}
+body.dark-mode #sidebar ul li a:hover {
+    background: rgba(79, 70, 229, 0.2);
+    color: #818cf8;
+}
+#sidebar ul li a:hover i {
+    transform: scale(1.1);
+}
+
+#sidebar ul li.active > a {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+}
+body.dark-mode #sidebar ul li.active > a {
+    background: var(--primary-color);
+}
+
+
+/* ===============================
+   Navbar Top Design
+================================== */
+#content {
+    width: 100%;
+    padding: 20px 30px;
+    min-height: 100vh;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.content-navbar {
+    background: var(--card-bg-light);
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+body.dark-mode .content-navbar {
+    background: var(--card-bg-dark);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    border-color: var(--border-color-dark);
+}
+
+
+/* ===============================
+   Miscellaneous & Animations
+================================== */
+.theme-toggle-btn {
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: var(--muted-light);
+    background: transparent;
+    border: none;
+    outline: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.theme-toggle-btn:hover {
+    transform: rotate(15deg);
+    color: #f59e0b; /* Sun color */
+}
+body.dark-mode .theme-toggle-btn {
+    color: var(--muted-dark);
+}
+body.dark-mode .theme-toggle-btn:hover {
+    color: #0ea5e9; /* Moon color */
+}
+
+/* Modals */
+.modal-content {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+body.dark-mode .modal-content {
+    background-color: var(--card-bg-dark);
+    color: var(--text-color-dark);
+    border: 1px solid var(--border-color-dark);
+}
+body.dark-mode .modal-header, body.dark-mode .modal-footer {
+    border-color: var(--border-color-dark);
+}
+body.dark-mode .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.5rem 1.25rem;
+    transition: all 0.2s;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.btn-primary:hover {
+    background-color: #4338ca;
+    border-color: #4338ca;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.4s;
+}
+.loading-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Base Fade In */
+.fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    #sidebar {
+        margin-left: -260px;
+        position: fixed;
+        height: 100vh;
+        z-index: 999;
+    }
+    #sidebar.active {
+        margin-left: 0;
+        box-shadow: 10px 0 20px rgba(0,0,0,0.1);
+    }
+    body.dark-mode #sidebar.active {
+        box-shadow: 10px 0 20px rgba(0,0,0,0.5);
+    }
+    #content {
+        padding: 15px;
+    }
+}
